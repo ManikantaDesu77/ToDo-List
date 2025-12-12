@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>ToDo List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .Box{
+            border: 2px solid rgb(240, 15, 195);
+            width:500px;
+            height: 400px;
+            text-align: center;
+            background-color:rgb(192, 203, 190);
+            border-radius: 50px;
+            padding: 20px;
+            margin-top: 25px;
+            margin-left: 350px;
+        }
+        h2{
+            color: red;
+            font-size: 30px;
+        }
+        input{
+            width:300px;
+            height: 50px;
+            color: rgb(199, 35, 236);
+            font-size: x-large;
+            border-radius: 10px;
+            border:none;
+            background-color:white;
+            text-align: center;
+            margin-right: 10px;
+            
+        }
+        button{
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            border: none;
+            border: 2px solid yellow;
+            cursor: pointer;
+            background-color: rgb(24, 238, 253);
+        }
+        button:hover{
+            background-color: rgb(12, 250, 12);
+        }
+        #tasklist{
+            color: rgb(50, 16, 242);
+            cursor: pointer;
+        }
+        #tasklist li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+  <body>
+      <div class="Box">
+        <h2><u>ToDo List</u></h2>
+        <input type="text" id="task" placeholder="Enter your task" >
+        <button onclick="add()">Add</button>
+        <ul id="tasklist"></ul>
+      </div>
+
+
+      <script>
+         function add()
+            {let input=document.getElementById("task");
+             let text=input.value.trim();
+             if(text==="")
+             {  alert("please enter your task");
+                return;
+             }
+             let li=document.createElement("li");
+
+             let span=document.createElement("span");
+             span.textContent=text;
+
+             let action=document.createElement("div");
+             action.className="actions";
+
+             let deleteIcon=document.createElement("i");
+             deleteIcon.className="fas fa-trash";
+             deleteIcon.addEventListener("click", function (){
+                li.remove();
+             });
+
+             action.appendChild(deleteIcon);
+
+             li.appendChild(span);
+             li.appendChild(action);
+
+             document.getElementById("tasklist").appendChild(li);
+             input.value="";
+            }
+      </script>
+  </body>
+</html>
